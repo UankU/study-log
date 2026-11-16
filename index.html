@@ -251,7 +251,7 @@
         </div>
     </header>
 
-    <!-- ================= 03. 动态门类过滤栏（冻结、单行左右滑动：全部 · 星标 · 边注 · 标签 · 已结卷） ================= -->
+    <!-- ================= 03. 动态门类过滤栏（全部 · 星标 · 边注 · 标签 · 结卷） ================= -->
     <nav class="border-b border-hairline bg-vellum shrink-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-2 sm:py-2.5 z-20">
         <div class="max-w-[1660px] mx-auto w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-5 text-xs sm:text-sm font-serif">
             <div class="w-full sm:w-auto sm:max-w-[calc(100%-15rem)] md:max-w-[calc(100%-18rem)] lg:max-w-[calc(100%-20rem)] min-w-0 overflow-hidden">
@@ -352,7 +352,7 @@
                                     class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-ink transition whitespace-nowrap shrink-0">
                                     编辑
                                 </button>
-                                <button onclick="event.stopPropagation(); deleteCurrentCourse();" 
+                                <button onclick="event.stopPropagation(); requestDeleteCurrentCourse();" 
                                     class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-madder text-madder transition whitespace-nowrap shrink-0">
                                     移除
                                 </button>
@@ -381,7 +381,7 @@
         </section>
 
         <!-- 右栏：封面与边注 -->
-        <aside id="rightNotesPanel" class="mobile-section-panel hidden lg:!flex flex-1 lg:flex-none w-full lg:w-64 xl:w-80 2xl:w-96 shrink-0 flex-col min-h-0 space-y-2">
+        <aside id="rightNotesPanel" class="mobile-section-panel hidden lg:!flex flex-1 lg:flex-none w-full lg:w-64 xl:w-80 2xl:w-96 shrink-0 flex-col h-full min-h-0 space-y-2">
             
             <div class="bg-bone border border-hairline p-4 sm:p-5 flex-1 min-h-0 flex flex-col justify-between overflow-hidden smooth-all">
                 <div class="flex-1 flex flex-col min-h-0 overflow-hidden">
@@ -408,7 +408,6 @@
                     <div class="flex justify-between text-xs font-mono text-stone-500 mb-1">
                         <input type="text" id="commentTimestampInput" placeholder="时间码 (选填 如 14:20)" 
                             class="w-36 bg-transparent border-b border-hairline text-xs font-mono text-stone-700 focus:outline-none focus:border-ink">
-                        <span id="timestampHintText">可带时间码</span>
                     </div>
                     <div class="space-y-2 mt-1.5">
                         <textarea id="commentInput" rows="2" placeholder="在此留下边注或心得..." 
@@ -522,17 +521,37 @@
             </div>
 
             <div class="pt-6 border-t border-hairline space-y-2">
-                <button onclick="clearAllDatabase()" class="w-full py-1.5 border border-hairline text-xs font-serif text-stone-500 hover:border-madder hover:text-madder transition">
-                    清空本地卷宗
+                <button onclick="requestClearAllDatabase()" class="w-full py-1.5 border border-hairline text-xs font-serif text-stone-500 hover:border-madder hover:text-madder transition">
+                    清空卷宗
                 </button>
-                <button onclick="logoutSeat()" class="w-full py-2 border border-hairline text-xs font-serif text-madder hover:bg-madder/5 transition">
-                    交出签印 (切换席位)
+                <button onclick="requestSwitchSeat()" class="w-full py-2 border border-hairline text-xs font-serif text-madder hover:bg-madder/5 transition">
+                    切换席位
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ================= 06. 手动编辑弹窗 ================= -->
+    <!-- ================= 06. 通用内置二次确认弹窗 ================= -->
+    <div id="confirmModal" onclick="closeModal('confirmModal')" 
+        class="fixed inset-0 z-50 bg-black/35 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="max-w-sm w-full bg-bone border border-hairline p-6 space-y-4 shadow-2xl relative" onclick="event.stopPropagation()">
+            <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full border border-antique/60 flex items-center justify-center text-antique font-serif text-sm shrink-0 mt-0.5">
+                    ✦
+                </div>
+                <div class="space-y-1 min-w-0">
+                    <h3 id="confirmModalTitle" class="font-serif text-lg font-semibold text-ink">确认操作</h3>
+                    <p id="confirmModalMessage" class="text-xs font-serif text-stone-600 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-hairline">
+                <button onclick="closeModal('confirmModal')" class="px-4 py-1.5 border border-hairline text-xs font-serif text-stone-600 hover:border-ink">取消</button>
+                <button id="confirmModalActionBtn" class="px-4 py-1.5 bg-ink text-white text-xs font-serif hover:bg-madder transition">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 07. 手动编辑弹窗 ================= -->
     <div id="editorModal" onclick="closeModal('editorModal')" 
         class="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="max-w-md w-full bg-bone border border-hairline p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
@@ -548,7 +567,7 @@
         </div>
     </div>
 
-    <!-- ================= 07. 核心脚本引擎 ================= -->
+    <!-- ================= 08. 核心脚本引擎 ================= -->
     <script>
         const STORAGE_KEY_USER = 'atelier_user_name';
         const STORAGE_KEY_DB = 'atelier_real_db_v1';
@@ -570,7 +589,7 @@
 
         const fallbackFineArtCovers = [
             "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=700&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?w=700&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=700&auto=format&fit=crop&q=80",
             "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=700&auto=format&fit=crop&q=80",
             "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=700&auto=format&fit=crop&q=80",
             "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=700&auto=format&fit=crop&q=80",
@@ -640,6 +659,21 @@
             if (syncGit && gitConfig.repo && gitConfig.token) {
                 pushToGitHub(false);
             }
+        }
+
+        // ================= 内置二次确认框 =================
+        function openConfirmModal(title, message, onConfirm, isDanger = false) {
+            document.getElementById('confirmModalTitle').innerText = title;
+            document.getElementById('confirmModalMessage').innerText = message;
+            const btn = document.getElementById('confirmModalActionBtn');
+            btn.className = isDanger
+                ? 'px-4 py-1.5 bg-madder text-white text-xs font-serif hover:bg-ink transition'
+                : 'px-4 py-1.5 bg-ink text-white text-xs font-serif hover:bg-antique transition';
+            btn.onclick = () => {
+                closeModal('confirmModal');
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+            document.getElementById('confirmModal').classList.remove('hidden');
         }
 
         // ================= 双向防覆盖深合并 =================
@@ -1075,7 +1109,7 @@
             renderActiveCourse();
         }
 
-        // 分类栏顺序：全部 -> 星标 -> 边注 -> 各【】标签 -> 已结卷
+        // 分类栏顺序：全部 -> 星标 -> 边注 -> 各【】标签 -> 结卷
         function renderDynamicCategories() {
             const bar = document.getElementById('categoryFilterBar');
             const list = Object.values(atelierDatabase);
@@ -1117,7 +1151,7 @@
             Object.keys(counts).forEach(tag => {
                 createBtn(tag, `${tag} (${counts[tag]})`);
             });
-            createBtn('__FINISHED__', `已结卷 (${finishedCount})`);
+            createBtn('__FINISHED__', `结卷 (${finishedCount})`);
         }
 
         function renderCourseList() {
@@ -1158,7 +1192,7 @@
                     statusHtml = finishedList.map((f, idx) => {
                         const isMe = f.user === getActiveSeat();
                         const cls = isMe || idx === 0 ? 'text-antique font-semibold' : 'text-stone-600';
-                        return `<span class="font-serif ${cls}">${idx === 0 ? `✦ ${escapeHtml(f.user)}已结卷` : `${escapeHtml(f.user)}已结卷`}</span>`;
+                        return `<span class="font-serif ${cls}">${idx === 0 ? `✦ ${escapeHtml(f.user)}结卷` : `${escapeHtml(f.user)}结卷`}</span>`;
                     }).join(' · ');
                 } else {
                     const statusText = course.statusLabel || '未开卷';
@@ -1587,7 +1621,7 @@
                         <input type="number" id="editRecPct" min="0" max="100" value="${curRec.percent}" placeholder="%" class="bg-[#FAF9F5] border border-hairline px-2 py-1.5 font-mono">
                     </div>
                 </div>
-                ${!isNew ? `<button type="button" onclick="deletePartItem(${part.num})" class="text-xs text-madder hover:underline pt-1">删除此分P</button>` : ''}
+                ${!isNew ? `<button type="button" onclick="requestDeletePartItem(${part.num})" class="text-xs text-madder hover:underline pt-1">删除此分P</button>` : ''}
             `;
 
             document.getElementById('editorModalSaveBtn').onclick = () => {
@@ -1625,12 +1659,20 @@
             document.getElementById('editorModal').classList.remove('hidden');
         }
 
-        function deletePartItem(pNum) {
-            const c = atelierDatabase[currentActiveCourseId];
-            c.parts = c.parts.filter(p => p.num !== pNum);
-            persistDatabase();
-            renderAll();
-            closeModal('editorModal');
+        function requestDeletePartItem(pNum) {
+            openConfirmModal(
+                '确认删除分P？',
+                `此操作将彻底移除 P${pNum} 及其所有席位的观看进度。`,
+                () => {
+                    const c = atelierDatabase[currentActiveCourseId];
+                    c.parts = c.parts.filter(p => p.num !== pNum);
+                    persistDatabase();
+                    renderAll();
+                    closeModal('editorModal');
+                    showToast(`已删除 P${pNum}`);
+                },
+                true
+            );
         }
 
         function openCourseEditor(isNew) {
@@ -1667,7 +1709,7 @@
                         <select id="editCourseStatus" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5">
                             <option value="未开卷" ${(c.statusLabel || '未开卷') === '未开卷' ? 'selected' : ''}>未开卷</option>
                             <option value="研习中" ${c.statusLabel === '研习中' ? 'selected' : ''}>研习中</option>
-                            <option value="已结卷" ${isCourseFinished(c) ? 'selected' : ''}>已结卷（金色）</option>
+                            <option value="已结卷" ${isCourseFinished(c) ? 'selected' : ''}>结卷（金色）</option>
                         </select>
                     </div>
                     <div class="space-y-1">
@@ -1729,13 +1771,21 @@
             document.getElementById('editorModal').classList.remove('hidden');
         }
 
-        function deleteCurrentCourse() {
-            if (!currentActiveCourseId || !confirm('确认移除这门课程吗？')) return;
-            delete atelierDatabase[currentActiveCourseId];
-            currentActiveCourseId = Object.keys(atelierDatabase)[0] || null;
-            persistDatabase();
-            renderAll();
-            showToast('课程已移除');
+        function requestDeleteCurrentCourse() {
+            if (!currentActiveCourseId) return;
+            const c = atelierDatabase[currentActiveCourseId];
+            openConfirmModal(
+                '确认移除课程？',
+                `确认从名录中移除「${c.title}」吗？课程的历史记录与边注将被清除。`,
+                () => {
+                    delete atelierDatabase[currentActiveCourseId];
+                    currentActiveCourseId = Object.keys(atelierDatabase)[0] || null;
+                    persistDatabase();
+                    renderAll();
+                    showToast('课程已移除');
+                },
+                true
+            );
         }
 
         // ================= 门类筛选、移动端切换、设置 =================
@@ -1811,18 +1861,35 @@
             a.click();
         }
 
-        function clearAllDatabase() {
-            if (!confirm('确认清空全部本地课程与批注记录吗？')) return;
-            atelierDatabase = {};
-            currentActiveCourseId = null;
-            persistDatabase();
-            renderAll();
-            showToast('已清空');
+        function requestClearAllDatabase() {
+            openConfirmModal(
+                '确认清空卷宗？',
+                '此操作将抹去当前浏览器内存储的所有课程记录与边注！如果有备份需要，建议先点「导出」。',
+                () => {
+                    atelierDatabase = {};
+                    currentActiveCourseId = null;
+                    persistDatabase();
+                    renderAll();
+                    showToast('已清空卷宗');
+                },
+                true
+            );
         }
 
-        function logoutSeat() {
-            localStorage.removeItem(STORAGE_KEY_USER);
-            location.reload();
+        function requestSwitchSeat() {
+            openConfirmModal(
+                '确认切换席位？',
+                '切换席位将清除当前绑定的代号签名，方便换人登记与记录。已有课程数据不会丢失。',
+                () => {
+                    localStorage.removeItem(STORAGE_KEY_USER);
+                    currentResident = null;
+                    document.getElementById('masterSettingsDrawer').classList.add('hidden');
+                    document.getElementById('headerUserLabel').innerText = '席位: 待入席';
+                    document.getElementById('initialNameInput').value = '';
+                    document.getElementById('loginGate').classList.remove('hidden');
+                },
+                false
+            );
         }
 
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
