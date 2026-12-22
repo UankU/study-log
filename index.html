@@ -282,7 +282,7 @@
                 <div class="flex items-center justify-between border-b border-hairline pb-4">
                     <div>
                         <span class="text-[10px] font-mono uppercase tracking-widest text-antique block">CONTROL DESK</span>
-                        <h3 class="font-serif text-xl font-semibold text-ink">画室偏好与同步控制台</h3>
+                        <h3 class="font-serif text-xl font-semibold text-ink">画室控制台</h3>
                     </div>
                     <button onclick="toggleMasterSettings()" class="text-stone-400 hover:text-ink"><i class="fa-solid fa-xmark"></i></button>
                 </div>
@@ -293,7 +293,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label class="text-sm font-serif text-stone-700 block">当前席位代号（改名后历史记录同步更改）：</label>
+                    <label class="text-sm font-serif text-stone-700 block">当前席位代号：</label>
                     <div class="flex gap-2">
                         <input type="text" id="renameInput" class="flex-1 bg-[#FAF9F5] border border-hairline px-3 py-1.5 text-sm text-ink font-serif focus:outline-none focus:border-ink">
                         <button onclick="saveNewName()" class="px-3 py-1.5 bg-ink text-white text-xs font-serif hover:bg-antique transition">保存</button>
@@ -321,7 +321,7 @@
                 </div>
 
                 <div class="space-y-2 pt-3 border-t border-hairline">
-                    <span class="text-[10px] font-mono uppercase tracking-widest text-antique block">GIT SYNC · 双席位防覆盖合并同步</span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-antique block">GIT SYNC · 同步</span>
                     <input type="text" id="gitRepoInput" placeholder="仓库 (如: uanku/study-data)"
                         class="w-full bg-[#FAF9F5] border border-hairline px-2.5 py-1.5 text-xs font-mono text-ink focus:outline-none focus:border-ink">
                     <input type="password" id="gitTokenInput" placeholder="GitHub Token (Contents 读写权限)"
@@ -389,7 +389,7 @@
             <div id="confirmReasonBox" class="hidden space-y-2 pt-1">
                 <div class="flex flex-wrap gap-1.5 text-[11px] font-serif">
                     <button type="button" onclick="fillDeleteReason('已拆单课重传')" class="px-2 py-0.5 bg-vellum border border-hairline hover:border-antique text-stone-600">已拆单课重传</button>
-                    <button type="button" onclick="fillDeleteReason('B站已删换源')" class="px-2 py-0.5 bg-vellum border border-hairline hover:border-antique text-stone-600">B站已删换源</button>
+                    <button type="button" onclick="fillDeleteReason('已删换源')" class="px-2 py-0.5 bg-vellum border border-hairline hover:border-antique text-stone-600">已删换源</button>
                     <button type="button" onclick="fillDeleteReason('学完归档')" class="px-2 py-0.5 bg-vellum border border-hairline hover:border-antique text-stone-600">学完归档</button>
                 </div>
                 <input type="text" id="confirmReasonInput" placeholder="填写移除原因（选填，将随归档保留）..." 
