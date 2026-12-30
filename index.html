@@ -269,12 +269,12 @@
                     <div id="debugCritiqueBar" class="hidden bg-vellum border border-antique/40 p-2.5 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <div id="debugProfileQuickPills" class="flex flex-wrap items-center gap-1 text-[11px] font-serif min-w-0"></div>
-                            <button type="button" onclick="openSeatManagerModal()" class="text-[11px] font-serif text-antique hover:text-ink underline shrink-0">修改席位人</button>
+                            <button type="button" onclick="openSeatManagerModal()" class="text-[11px] font-serif text-antique hover:text-ink underline shrink-0">修改席位</button>
                         </div>
                         <div class="grid grid-cols-2 gap-1.5">
-                            <input type="text" id="debugAuthorInput" placeholder="代填人 (可填新名)" 
+                            <input type="text" id="debugAuthorInput" placeholder="代填人" 
                                 class="min-w-0 w-full bg-bone border border-hairline px-2 py-1 text-[11px] font-serif text-ink focus:outline-none focus:border-ink">
-                            <input type="text" id="debugDateInput" placeholder="日期 08-15" 
+                            <input type="text" id="debugDateInput" placeholder="日期" 
                                 class="min-w-0 w-full bg-bone border border-hairline px-2 py-1 text-[11px] font-mono text-ink focus:outline-none focus:border-ink">
                         </div>
                     </div>
@@ -356,13 +356,13 @@
                     <span class="text-[10px] font-mono uppercase tracking-widest text-antique block">TYPOGRAPHY · 字体自定义</span>
                     <div class="space-y-1">
                         <div class="flex justify-between text-xs font-serif text-stone-700">
-                            <span>字体缩放大小：</span><span id="fontScaleValueLabel" class="font-mono text-antique">112%</span>
+                            <span>字体缩放：</span><span id="fontScaleValueLabel" class="font-mono text-antique">112%</span>
                         </div>
                         <input type="range" id="fontScaleSlider" min="0.90" max="1.45" step="0.02" value="1.12" 
                             oninput="setCustomFontScale(this.value)" class="w-full accent-stone-800 cursor-pointer">
                     </div>
                     <div class="space-y-1.5">
-                        <span class="text-xs font-serif text-stone-700 block">字体加粗程度：</span>
+                        <span class="text-xs font-serif text-stone-700 block">字体细粗：</span>
                         <div class="grid grid-cols-4 gap-1.5">
                             <button onclick="setCustomFontWeight(400)" data-w="400" class="weight-btn py-1 border border-hairline text-xs font-serif">常规</button>
                             <button onclick="setCustomFontWeight(500)" data-w="500" class="weight-btn py-1 border border-ink bg-ink text-white text-xs font-serif">清晰</button>
@@ -1796,8 +1796,8 @@
             const finStr = getCourseFinishedList(c).map(x => resolveDisplayName(x.user)).join(', '), inferredAuthor = inferCourseAuthor(c);
             document.getElementById('editorModalTitle').innerText = isNew ? '新增课程' : '编辑课程信息';
             document.getElementById('editorModalBody').innerHTML = `
-                <div class="space-y-1"><label class="text-stone-700 block">课程标题（带【标签】会自动归类）：</label><input type="text" id="editCourseTitle" value="${escapeHtml(c.title)}" placeholder="例如：【系统】某课程" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5"></div>
-                <div class="space-y-1"><label class="text-stone-700 block">画师 / 作者（选填，留空自动识别「${escapeHtml(inferredAuthor)}」）：</label><input type="text" id="editCourseAuthor" value="${escapeHtml(c.author || '')}" placeholder="${escapeHtml(inferredAuthor || '同作者课程会自动联动')}" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5"></div>
+                <div class="space-y-1"><label class="text-stone-700 block">课程标题（【标签】会自动归类）：</label><input type="text" id="editCourseTitle" value="${escapeHtml(c.title)}" placeholder="例如：【系统】某课程" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5"></div>
+                <div class="space-y-1"><label class="text-stone-700 block">作者（选填，留空自动识别「${escapeHtml(inferredAuthor)}」）：</label><input type="text" id="editCourseAuthor" value="${escapeHtml(c.author || '')}" placeholder="${escapeHtml(inferredAuthor || '同作者课程会自动联动')}" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5"></div>
                 <div class="grid grid-cols-2 gap-2">
                     <div class="space-y-1"><label class="text-stone-700 block">研习状态：</label>
                         <select id="editCourseStatus" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5">
@@ -1806,7 +1806,7 @@
                             <option value="已结卷" ${isCourseFinished(c) ? 'selected' : ''}>结卷（金色）</option>
                         </select>
                     </div>
-                    <div class="space-y-1"><label class="text-stone-700 block">先结卷顺序（逗号分隔，首位标✦）：</label><input type="text" id="editCourseFinOrder" value="${escapeHtml(finStr)}" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5"></div>
+                    <div class="space-y-1"><label class="text-stone-700 block">结卷顺序（逗号分隔，✦首位）：</label><input type="text" id="editCourseFinOrder" value="${escapeHtml(finStr)}" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5"></div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div class="space-y-1"><label class="text-stone-700 block">BV 号：</label><input type="text" id="editCourseBv" value="${escapeHtml(c.bv)}" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5 font-mono"></div>
