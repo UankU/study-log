@@ -45,10 +45,6 @@
         .hide-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
         .smooth-all { transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 
-        @media (max-width: 1023px) {
-            #coverImageBlock { display: none !important; }
-        }
-
         @keyframes subtleFadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         .animate-subtle { animation: subtleFadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
@@ -93,7 +89,6 @@
         <button id="toastCloseBtn" onclick="hideToast()" class="hidden ml-1 text-stone-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
-    <!-- 入席门禁 -->
     <div id="loginGate" class="fixed inset-0 z-50 bg-[#F8F6F0]/95 backdrop-blur-md flex items-center justify-center p-6 hidden">
         <div class="max-w-sm w-full bg-bone border border-hairline p-8 text-center space-y-6 relative z-10 shadow-xl">
             <div class="w-10 h-10 mx-auto rounded-full border border-antique flex items-center justify-center text-antique font-serif text-lg">✦</div>
@@ -112,19 +107,17 @@
         </div>
     </div>
 
-    <!-- 顶栏：恢复英文名言常驻显示 -->
     <header class="border-b border-hairline bg-bone/95 backdrop-blur-sm shrink-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-2.5 sm:py-3.5 z-30">
-        <div class="max-w-[1660px] mx-auto w-full flex flex-nowrap items-center justify-between gap-2 sm:gap-4 relative z-10">
-            <div class="flex items-center space-x-4 sm:space-x-6 min-w-0">
-                <div class="shrink-0 min-w-0">
+        <div class="max-w-[1660px] mx-auto w-full flex flex-nowrap items-center justify-between gap-3 sm:gap-5 relative z-10">
+            <div class="flex items-center space-x-4 lg:space-x-6 min-w-0 flex-1">
+                <div class="shrink-0">
                     <span class="text-[8px] sm:text-[10px] font-mono tracking-[0.2em] sm:tracking-[0.28em] text-antique block uppercase truncate" id="numericDate">ANNALES D'ART PRIVÉ</span>
-                    <h1 class="font-serif text-lg sm:text-2xl md:text-3xl tracking-tight text-ink whitespace-nowrap truncate">
+                    <h1 class="font-serif text-lg sm:text-2xl md:text-3xl tracking-tight text-ink whitespace-nowrap">
                         L’Étoile <span class="italic text-stone-500 text-sm sm:text-xl md:text-2xl ml-0.5">Atelier Commun</span>
                     </h1>
                 </div>
-                <!-- 只要不是极窄手机屏幕就常驻显示英文引言 -->
-                <div class="hidden sm:block border-l border-hairline pl-3 sm:pl-5 py-0.5 max-w-xs md:max-w-md lg:max-w-xl min-w-0">
-                    <p class="font-serif italic text-xs text-stone-600 leading-snug truncate" id="randomQuoteText"></p>
+                <div class="hidden md:block border-l border-hairline pl-4 lg:pl-5 py-0.5 max-w-md lg:max-w-lg min-w-0">
+                    <p class="font-serif italic text-xs text-stone-600 leading-snug line-clamp-2" id="randomQuoteText"></p>
                 </div>
             </div>
 
@@ -137,7 +130,6 @@
         </div>
     </header>
 
-    <!-- 门类过滤栏：末尾自动追加「归档」 -->
     <nav class="border-b border-hairline bg-vellum shrink-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-2 sm:py-2.5 z-20">
         <div class="max-w-[1660px] mx-auto w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-5 text-xs sm:text-sm font-serif">
             <div class="w-full sm:w-auto sm:max-w-[calc(100%-15rem)] md:max-w-[calc(100%-18rem)] lg:max-w-[calc(100%-20rem)] min-w-0 overflow-hidden">
@@ -154,21 +146,18 @@
         </div>
     </nav>
 
-    <!-- 窄屏切换把手 -->
     <div class="lg:hidden border-b border-hairline bg-bone shrink-0 px-4 py-2 flex items-center justify-around text-xs font-serif z-20">
         <button onclick="switchMobileView('catalog')" id="mTab-catalog" class="m-tab-btn py-1 px-3 border-b-2 border-ink font-bold text-ink smooth-all">1. 课程名录</button>
         <button onclick="switchMobileView('parts')" id="mTab-parts" class="m-tab-btn py-1 px-3 border-b-2 border-transparent text-stone-400 smooth-all">2. 课程分P</button>
         <button onclick="switchMobileView('notes')" id="mTab-notes" class="m-tab-btn py-1 px-3 border-b-2 border-transparent text-stone-400 smooth-all">3. 边注吐槽</button>
     </div>
 
-    <!-- 主工作台 -->
     <main id="mainWorkspace" class="max-w-[1660px] mx-auto w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-3 sm:py-5 flex flex-col lg:flex-row gap-5 xl:gap-8 items-stretch relative z-10">
         
-        <!-- 左栏：课程名录 -->
         <section id="sidebarWrapper" class="mobile-section-panel flex lg:!flex flex-1 lg:flex-none w-full lg:w-64 xl:w-80 2xl:w-96 shrink-0 flex-col min-h-0 space-y-2">
             <div class="px-1 shrink-0 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono uppercase tracking-widest text-stone-500" id="sidebarSectionTitle">CATALOGUE</span>
+                    <span class="text-xs font-mono uppercase tracking-widest text-stone-500">CATALOGUE</span>
                     <button onclick="cycleCourseSort()" id="sortToggleBtn" class="text-[11px] font-serif text-stone-400 hover:text-ink border border-hairline px-1.5 py-0.5 bg-bone transition">
                         排序: 默认
                     </button>
@@ -179,16 +168,15 @@
             <div class="flex-1 min-h-0 space-y-3.5 overflow-y-auto hide-scroll pr-1 pb-4" id="courseListContainer"></div>
         </section>
 
-        <!-- 中栏：主课详情与分P细目 -->
         <section id="middlePartsPanel" class="mobile-section-panel hidden lg:!flex flex-1 min-w-0 flex-col min-h-0 space-y-3">
             
             <div id="emptyStatePanel" class="bg-bone border border-dashed border-hairline p-8 text-center space-y-4 my-auto hidden">
                 <div class="w-10 h-10 mx-auto rounded-full border border-antique flex items-center justify-center text-antique font-serif">✦</div>
-                <h2 class="font-serif text-2xl text-ink" id="emptyStateHeading">尚无入卷课程</h2>
-                <p class="text-xs font-serif text-stone-600 max-w-md mx-auto leading-relaxed" id="emptyStateDesc">
+                <h2 id="emptyStateTitle" class="font-serif text-2xl text-ink">尚无入卷课程</h2>
+                <p id="emptyStateSub" class="text-xs font-serif text-stone-600 max-w-md mx-auto leading-relaxed">
                     若已在 B 站用油猴抓好视频，请在右上角「席位设置」里点击「同步油猴」或导入存档。
                 </p>
-                <div class="flex flex-wrap justify-center gap-3 pt-2" id="emptyStateActions">
+                <div id="emptyStateActions" class="flex flex-wrap justify-center gap-3 pt-2">
                     <button onclick="requestTampermonkeySync(true)" class="px-4 py-2 bg-ink text-white text-xs font-serif hover:bg-antique transition">读取油猴同步数据</button>
                     <button onclick="openPasteJsonModal()" class="px-4 py-2 border border-hairline text-xs font-serif text-ink hover:border-antique transition">粘贴油猴JSON导入</button>
                     <button onclick="openCourseEditor(true)" class="px-4 py-2 border border-hairline text-xs font-serif text-ink hover:border-ink transition">+ 手动录入课程</button>
@@ -208,14 +196,16 @@
                         </div>
 
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 mt-2.5 border-t border-hairline">
-                            <div class="text-xs font-mono text-stone-500 whitespace-nowrap">
+                            <div class="text-xs font-mono text-stone-500 flex flex-wrap items-center gap-x-3 gap-y-1">
                                 <span id="activeDurationLabel">总课时: 00:00:00</span>
+                                <span id="archiveReasonBadge" class="hidden font-serif text-antique"></span>
                             </div>
-                            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0" id="courseActionButtonsContainer">
+                            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                                 <button onclick="event.stopPropagation(); toggleMyCourseFinished();" id="quickFinishBtn" class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-antique transition whitespace-nowrap shrink-0">结卷</button>
                                 <button onclick="event.stopPropagation(); toggleCourseStar();" id="quickStarBtn" class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-antique transition whitespace-nowrap shrink-0">星标</button>
                                 <button onclick="event.stopPropagation(); openCourseEditor(false);" class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-ink transition whitespace-nowrap shrink-0">编辑</button>
-                                <button onclick="event.stopPropagation(); requestDeleteCurrentCourse();" id="removeCourseBtn" class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-madder text-madder transition whitespace-nowrap shrink-0">移除</button>
+                                <button onclick="event.stopPropagation(); restoreCurrentArchivedCourse();" id="quickRestoreBtn" class="hidden text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-antique text-antique transition whitespace-nowrap shrink-0">恢复</button>
+                                <button onclick="event.stopPropagation(); handleDeleteOrPurgeBtn();" id="quickDeleteBtn" class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-madder text-madder transition whitespace-nowrap shrink-0">移除</button>
                             </div>
                         </div>
                     </div>
@@ -243,7 +233,6 @@
             </div>
         </section>
 
-        <!-- 右栏：封面与边注 -->
         <aside id="rightNotesPanel" class="mobile-section-panel hidden lg:!flex flex-1 lg:flex-none w-full lg:w-64 xl:w-80 2xl:w-96 shrink-0 flex-col h-full min-h-0 space-y-2">
             
             <div class="bg-bone border border-hairline p-4 sm:p-5 flex-1 min-h-0 flex flex-col justify-between overflow-hidden smooth-all">
@@ -284,7 +273,7 @@
                         <input type="text" id="commentTimestampInput" placeholder="时间码 (选填 如 14:20)" 
                             class="w-36 bg-transparent border-b border-hairline text-xs font-mono text-stone-700 focus:outline-none focus:border-ink">
                     </div>
-                    <div class="space-y-2 mt-1.5">
+                    <div class="space-y-2">
                         <textarea id="commentInput" rows="2" placeholder="在此留下边注或心得..." 
                             class="w-full bg-[#FAF9F5] border border-hairline p-2.5 text-xs font-serif text-ink placeholder-stone-400 focus:outline-none focus:border-ink resize-none"></textarea>
                         <button onclick="postCritique()" id="submitCommentBtn" class="w-full bg-ink hover:bg-antique text-white text-xs font-serif py-2 tracking-wider transition">题写存卷</button>
@@ -296,7 +285,6 @@
 
     </main>
 
-    <!-- 控制面板抽屉 -->
     <div id="masterSettingsDrawer" onclick="closeModal('masterSettingsDrawer')" 
         class="fixed inset-0 z-50 bg-black/25 backdrop-blur-sm hidden flex justify-end">
         <div class="w-full max-w-sm bg-bone h-full border-l border-hairline p-7 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
@@ -343,7 +331,7 @@
 
                 <div class="space-y-2 pt-3 border-t border-hairline">
                     <span class="text-[10px] font-mono uppercase tracking-widest text-antique block">GIT SYNC · 双席位防覆盖合并同步</span>
-                    <input type="text" id="gitRepoInput" placeholder="仓库 (如: uanku/study-data)"
+                    <input type="text" id="gitRepoInput" placeholder="仓库 (如: UankU/study-log-data)"
                         class="w-full bg-[#FAF9F5] border border-hairline px-2.5 py-1.5 text-xs font-mono text-ink focus:outline-none focus:border-ink">
                     <input type="password" id="gitTokenInput" placeholder="GitHub Token (Contents 读写权限)"
                         class="w-full bg-[#FAF9F5] border border-hairline px-2.5 py-1.5 text-xs font-mono text-ink focus:outline-none focus:border-ink">
@@ -375,7 +363,7 @@
 
                 <div class="space-y-2 pt-3 border-t border-hairline">
                     <div class="flex items-center justify-between"><label class="text-sm font-serif text-stone-700">课程列表显示封面：</label><input type="checkbox" id="courseThumbToggle" onchange="toggleCourseThumbnails(this.checked)" checked class="cursor-pointer accent-stone-800 scale-110"></div>
-                    <div class="flex items-center justify-between"><label class="text-sm font-serif text-stone-700">边注上方显示大封面：</label><input type="checkbox" id="coverToggle" onchange="toggleCoverVisibility(this.checked)" checked class="cursor-pointer accent-stone-800 scale-110"></div>
+                    <div class="flex items-center justify-between"><label class="text-sm font-serif text-stone-700">边注上方显示大封面：</label><input type="checkbox" id="coverToggle" onchange="userToggledCover=true; toggleCoverVisibility(this.checked)" checked class="cursor-pointer accent-stone-800 scale-110"></div>
                     <div class="flex items-center justify-between"><label class="text-sm font-serif text-stone-700">波点飘动背景：</label><input type="checkbox" id="polkaToggle" onchange="togglePolkaAnimation(this.checked)" checked class="cursor-pointer accent-stone-800 scale-110"></div>
                     <div class="flex items-center justify-between"><label class="text-sm font-serif text-stone-700">浮动微尘光斑：</label><input type="checkbox" id="dustToggle" onchange="toggleDustAnimation(this.checked)" checked class="cursor-pointer accent-stone-800 scale-110"></div>
                 </div>
@@ -392,7 +380,6 @@
         </div>
     </div>
 
-    <!-- 确认弹窗 & 编辑弹窗 -->
     <div id="confirmModal" onclick="closeModal('confirmModal')" 
         class="fixed inset-0 z-50 bg-black/35 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="max-w-sm w-full bg-bone border border-hairline p-6 space-y-4 shadow-2xl relative" onclick="event.stopPropagation()">
@@ -451,11 +438,11 @@
 
         let dustActive = true, isSidebarFolded = false, currentCategory = 'ALL', showThumbnails = true, isDescExpanded = true;
         let sortMode = 'default', tmResponded = false, gitFileSha = null, gitPushTimer = null, isPushingGit = false, lastPullTime = 0;
-        let deskClickCount = 0, deskClickTimer = null;
+        let deskClickCount = 0, deskClickTimer = null, userToggledCover = false;
 
         const fallbackFineArtCovers = [
             "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=700&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?w=700&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=700&auto=format&fit=crop&q=80",
             "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=700&auto=format&fit=crop&q=80",
             "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=700&auto=format&fit=crop&q=80",
             "https://images.unsplash.com/photo-1563089145-599997674d42?w=700&auto=format&fit=crop&q=80",
@@ -485,39 +472,40 @@
 
         let atelierDatabase = loadDatabase();
 
-        function isArchivedCourse(c) {
-            return Boolean(c && (c._deleted || c.biliRemoved));
+        function normalizeArchivedCourses() {
+            Object.entries(atelierDatabase).forEach(([k, v]) => {
+                if (k.startsWith('_') || !v || typeof v !== 'object' || v._purged) return;
+                if (v.biliRemoved && !v._deleted && !v.manualRestoredFromBili) {
+                    v._deleted = true;
+                    v.deletedAt = v.deletedAt || Date.now();
+                    v.deleteReason = v.deleteReason || 'B站已下架';
+                }
+            });
         }
+        normalizeArchivedCourses();
 
-        function getAllCourses(includeArchived = false) {
+        function getAllCourses(mode = 'active') {
             return Object.entries(atelierDatabase)
-                .filter(([k, v]) => !k.startsWith('_') && v && typeof v === 'object' && (includeArchived ? isArchivedCourse(v) : !isArchivedCourse(v)))
+                .filter(([k, v]) => {
+                    if (k.startsWith('_') || !v || typeof v !== 'object' || v._purged) return false;
+                    if (mode === 'archived') return Boolean(v._deleted);
+                    if (mode === 'all') return true;
+                    return !v._deleted;
+                })
                 .map(([, v]) => v);
         }
-
-        function getFirstVisibleId() {
-            const inArchive = currentCategory === '__ARCHIVED__';
-            const list = inArchive ? getAllCourses(true) : getAllCourses(false);
-            const first = list[0];
+        function getFirstVisibleId(archived = false) {
+            const first = getAllCourses(archived ? 'archived' : 'active')[0];
             return first ? (first.bv || first.id) : null;
         }
-
-        let currentActiveCourseId = getFirstVisibleId(), currentInspectPartId = 1, isSummaryMode = false;
+        let currentActiveCourseId = getFirstVisibleId(false), currentInspectPartId = 1, isSummaryMode = false;
 
         function handleControlDeskTitleClick() {
-            if (debugMode) {
-                deskClickCount = 0;
-                toggleDebugMode(false);
-                return;
-            }
+            if (debugMode) { deskClickCount = 0; toggleDebugMode(false); return; }
             deskClickCount++;
             clearTimeout(deskClickTimer);
-            if (deskClickCount >= 3) {
-                deskClickCount = 0;
-                toggleDebugMode(true);
-            } else {
-                deskClickTimer = setTimeout(() => { deskClickCount = 0; }, 1200);
-            }
+            if (deskClickCount >= 3) { deskClickCount = 0; toggleDebugMode(true); }
+            else { deskClickTimer = setTimeout(() => { deskClickCount = 0; }, 1200); }
         }
 
         function applyDebugModeUI() {
@@ -544,18 +532,14 @@
             if (!box) return;
             const profiles = Object.values(getProfiles()).map(p => p.name).filter(Boolean);
             const uniqueNames = Array.from(new Set(profiles));
-            if (uniqueNames.length === 0) {
-                box.innerHTML = `<span class="text-stone-400">直接输对方代号即可</span>`;
-                return;
-            }
+            if (uniqueNames.length === 0) { box.innerHTML = `<span class="text-stone-400">直接输对方代号即可</span>`; return; }
             box.innerHTML = `<span class="text-stone-500">代填:</span>` + uniqueNames.map(n =>
                 `<button type="button" data-name="${escapeHtml(n)}" onclick="document.getElementById('debugAuthorInput').value=this.dataset.name" class="px-1.5 py-0.5 bg-bone border border-hairline hover:border-antique text-ink">${escapeHtml(n)}</button>`
             ).join('');
         }
 
         function openSeatManagerModal() {
-            const profiles = getProfiles();
-            const entries = Object.entries(profiles);
+            const profiles = getProfiles(), entries = Object.entries(profiles);
             document.getElementById('editorModalTitle').innerText = '修改与管理席位人';
             document.getElementById('editorModalBody').innerHTML = `
                 <p class="text-[11px] text-stone-500 leading-relaxed">修改任一席位名称后，其历史进度与边注会同步改名；若改成库中已有席位的名字，将自动把两人记录合并为同一人。</p>
@@ -583,45 +567,34 @@
                     const clash = Object.entries(profiles).find(([oid, op]) => oid !== sid && op.name.trim().toLowerCase() === newName.toLowerCase());
                     if (clash) {
                         const [targetId] = clash;
-                        migrateLegacyKeyToSeatId(sid, targetId);
-                        migrateLegacyKeyToSeatId(oldName, targetId);
+                        migrateLegacyKeyToSeatId(sid, targetId); migrateLegacyKeyToSeatId(oldName, targetId);
                         profiles[targetId].aliases = Array.from(new Set([...(profiles[targetId].aliases || []), ...(profiles[sid].aliases || []), oldName]));
                         profiles[targetId].updatedAt = Date.now();
                         delete profiles[sid];
                         if (currentSeatId === sid) { currentSeatId = targetId; localStorage.setItem(STORAGE_KEY_SEAT_ID, targetId); }
                     } else {
                         profiles[sid].aliases = Array.from(new Set([...(profiles[sid].aliases || []), oldName]));
-                        profiles[sid].name = newName;
-                        profiles[sid].updatedAt = Date.now();
+                        profiles[sid].name = newName; profiles[sid].updatedAt = Date.now();
                     }
                 });
-
                 const extra = document.getElementById('newExtraSeatInput').value.trim();
                 if (extra) findOrCreateSeatByName(extra);
-
                 currentResident = getActiveDisplayName();
                 localStorage.setItem(STORAGE_KEY_USER, currentResident);
-                applyResident(currentResident);
-                closeModal('editorModal');
-                persistDatabase();
-                renderAll();
-                applyDebugModeUI();
+                applyResident(currentResident); closeModal('editorModal'); persistDatabase(); renderAll(); applyDebugModeUI();
                 showToast('席位人已更新');
             };
             document.getElementById('editorModalFooter').classList.remove('hidden');
             document.getElementById('editorModal').classList.remove('hidden');
         }
 
-        // ================= 同作者智能识别 =================
         function inferCourseAuthor(c) {
             if (!c) return '';
             if (c.author && c.author.trim()) return c.author.trim();
             let s = String(c.title || '')
-                .replace(/^([【\[][^】\]]+[】\]]\s*)+/g, '')
-                .replace(/[（(][^）)]*[）)]/g, '')
+                .replace(/^([【\[][^】\]]+[】\]]\s*)+/g, '').replace(/[（(][^）)]*[）)]/g, '')
                 .replace(/第\s*[0-9一二三四五六七八九十百]+\s*[期季部辑讲集节].*$/i, '')
-                .replace(/20\d{2}\s*年?(\s*\d{1,2}\s*月)?.*$/i, '')
-                .replace(/[\d._-]+$/g, '').trim();
+                .replace(/20\d{2}\s*年?(\s*\d{1,2}\s*月)?.*$/i, '').replace(/[\d._-]+$/g, '').trim();
             const kwMatch = s.match(/^([A-Za-z0-9\u4e00-\u9fa5]{2,10}?)(?:头像|人体|色彩|透视|构图|光影|速写|厚涂|平涂|线稿|插画|原画|水彩|基本功|基础|进阶|全流程|研修|专题|大课|系统|团练|带画)/);
             if (kwMatch && kwMatch[1] && kwMatch[1].length >= 2) return kwMatch[1].trim();
             return s;
@@ -631,7 +604,7 @@
             if (!course) return { authorLabel: '', list: [] };
             const myAuthor = inferCourseAuthor(course), myNorm = myAuthor.toLowerCase();
             if (!myNorm || myNorm.length < 2) return { authorLabel: '', list: [] };
-            const all = getAllCourses(false).filter(other => (other.bv || other.id) !== (course.bv || course.id));
+            const all = getAllCourses('active').filter(other => (other.bv || other.id) !== (course.bv || course.id));
             const matches = all.filter(other => {
                 if (course.author && other.author) return course.author.trim().toLowerCase() === other.author.trim().toLowerCase();
                 const otherAuthor = inferCourseAuthor(other).toLowerCase();
@@ -641,10 +614,8 @@
             return { authorLabel: myAuthor, list: matches };
         }
 
-        // ================= 隐形占位符身份系统 =================
         function getProfiles() { if (!atelierDatabase._profiles) atelierDatabase._profiles = {}; return atelierDatabase._profiles; }
         function getDbConfig() { if (!atelierDatabase._config) atelierDatabase._config = {}; return atelierDatabase._config; }
-
         function resolveDisplayName(key) { return (key && getProfiles()[key]?.name) ? getProfiles()[key].name : (key || '访客'); }
         function resolveKeyToSeatId(rawKey) {
             if (!rawKey) return null;
@@ -658,28 +629,20 @@
         }
         function getActiveSeatId() {
             if (currentSeatId) return currentSeatId;
-            if (currentResident) {
-                currentSeatId = findOrCreateSeatByName(currentResident);
-                localStorage.setItem(STORAGE_KEY_SEAT_ID, currentSeatId);
-                return currentSeatId;
-            }
+            if (currentResident) { currentSeatId = findOrCreateSeatByName(currentResident); localStorage.setItem(STORAGE_KEY_SEAT_ID, currentSeatId); return currentSeatId; }
             return '访客';
         }
         function getActiveDisplayName() { return (currentSeatId && getProfiles()[currentSeatId]?.name) ? getProfiles()[currentSeatId].name : (currentResident || '访客'); }
 
         function migrateLegacyKeyToSeatId(oldName, seatId) {
             if (!oldName || !seatId || oldName === seatId) return;
-            const normOld = String(oldName).trim().toLowerCase();
-            const isMatch = (str) => String(str || '').trim().toLowerCase() === normOld;
-            Object.values(atelierDatabase).forEach(c => {
-                if (!c || typeof c !== 'object') return;
+            const normOld = String(oldName).trim().toLowerCase(), isMatch = (str) => String(str || '').trim().toLowerCase() === normOld;
+            getAllCourses('all').forEach(c => {
                 if (Array.isArray(c.finishedOrder)) c.finishedOrder.forEach(f => { if (isMatch(f.user)) f.user = seatId; });
                 (c.parts || []).forEach(p => {
-                    if (p.records) {
-                        Object.keys(p.records).forEach(rk => {
-                            if (isMatch(rk) && rk !== seatId) { p.records = mergeRecordsObj(p.records, { [seatId]: p.records[rk] }); delete p.records[rk]; }
-                        });
-                    }
+                    if (p.records) Object.keys(p.records).forEach(rk => {
+                        if (isMatch(rk) && rk !== seatId) { p.records = mergeRecordsObj(p.records, { [seatId]: p.records[rk] }); delete p.records[rk]; }
+                    });
                 });
                 (c.summaryReviews || []).forEach(r => { if (isMatch(r.author)) r.author = seatId; });
                 Object.values(c.partsCritiques || {}).forEach(arr => { (arr || []).forEach(n => { if (isMatch(n.author)) n.author = seatId; }); });
@@ -720,7 +683,6 @@
             for (let p in (c.partsCritiques || {})) { if ((c.partsCritiques[p] || []).some(n => !n._deleted)) return true; }
             return false;
         }
-        function courseHasRecords(c) { return c && hasAnyWatch(c.parts); }
         function extractBracketTag(title, explicitTag) {
             const m = String(title || '').match(/[【\[]([^】\]]+)[】\]]/);
             return m ? m[1].trim() : (explicitTag || '未分类');
@@ -837,8 +799,15 @@
         }
 
         function mergeCourseData(existing, incoming, mergeCritiques = true) {
-            const incomingPurged = incoming?._purged || (getDbConfig().purgedIds || []).includes(incoming?.bv || incoming?.id);
-            if (incomingPurged) return { _purged: true, id: incoming.bv || incoming.id };
+            if (existing?._purged) {
+                if (incoming?._purged) return (existing.purgedAt || 0) >= (incoming.purgedAt || 0) ? existing : incoming;
+                if (!mergeCritiques) return existing;
+                if ((existing.purgedAt || 0) >= (incoming.updatedAt || 0)) return existing;
+            }
+            if (incoming?._purged) {
+                if (!existing || (incoming.purgedAt || 0) >= (existing.updatedAt || 0)) return incoming;
+                return existing;
+            }
 
             if (existing?._deleted) {
                 if (incoming?._deleted) return (existing.deletedAt || 0) >= (incoming.deletedAt || 0) ? existing : incoming;
@@ -852,7 +821,7 @@
 
             if (!existing) {
                 const tag = extractBracketTag(incoming.title, incoming.tag);
-                return {
+                const course = {
                     id: incoming.bv || incoming.id, title: incoming.title, titleUpdatedAt: incoming.titleUpdatedAt || 0,
                     author: incoming.author || '', authorUpdatedAt: incoming.authorUpdatedAt || 0,
                     tag, bv: incoming.bv || incoming.id, duration: incoming.duration || '00:00:00',
@@ -861,11 +830,16 @@
                     finishedOrder: mergeFinishedOrder(incoming.finishedOrder, []),
                     isStarred: Boolean(incoming.isStarred), starredUpdatedAt: incoming.starredUpdatedAt || 0,
                     coverUrl: incoming.coverUrl || '', description: incoming.description || '', descUpdatedAt: incoming.descUpdatedAt || 0,
-                    biliRemoved: Boolean(incoming.biliRemoved), deletedParts: incoming.deletedParts || [],
+                    biliRemoved: Boolean(incoming.biliRemoved), manualRestoredFromBili: Boolean(incoming.manualRestoredFromBili),
+                    deletedParts: incoming.deletedParts || [],
                     parts: (incoming.parts || []).map(p => ({ ...p, records: mergeRecordsObj(p.records, {}) })),
                     partsUpdatedAt: incoming.partsUpdatedAt || 0,
                     summaryReviews: dedupeNotes(incoming.summaryReviews || [], []), partsCritiques: incoming.partsCritiques || {}, updatedAt: incoming.updatedAt || Date.now()
                 };
+                if (course.biliRemoved && !course.manualRestoredFromBili) {
+                    course._deleted = true; course.deletedAt = Date.now(); course.deleteReason = 'B站已下架';
+                }
+                return course;
             }
 
             const exTitleTs = existing.titleUpdatedAt || 0, inTitleTs = incoming.titleUpdatedAt || 0;
@@ -933,17 +907,25 @@
             });
             mergedParts.sort((a, b) => a.num - b.num);
 
-            return {
+            const biliRemoved = mergeCritiques ? Boolean(existing.biliRemoved || incoming.biliRemoved) : Boolean(incoming.biliRemoved);
+            const manualRestored = Boolean(existing.manualRestoredFromBili || incoming.manualRestoredFromBili);
+
+            const result = {
                 ...existing,
                 title: finalTitle, titleUpdatedAt: Math.max(exTitleTs, inTitleTs), author: finalAuthor, authorUpdatedAt: Math.max(exAuthTs, inAuthTs),
                 tag: finalTag, badgeText: finalTag, badgeType: finalTag === '系统' ? 'antique' : 'muted', coverUrl: incoming.coverUrl || existing.coverUrl,
                 duration: authoritativeIncoming ? (incoming.duration || existing.duration) : (existing.duration || incoming.duration),
                 description: finalDesc, descUpdatedAt: Math.max(exDescTs, inDescTs),
-                biliRemoved: mergeCritiques ? Boolean(existing.biliRemoved || incoming.biliRemoved) : Boolean(incoming.biliRemoved),
+                biliRemoved, manualRestoredFromBili: manualRestored,
                 deletedParts, statusLabel, finishedOrder: mergedFinished, isStarred, starredUpdatedAt,
                 parts: mergedParts, partsUpdatedAt: Math.max(exPartsTs, inPartsTs),
                 summaryReviews: dedupeNotes(mergedSummary, []), partsCritiques: mergedCritiques, updatedAt: Math.max(existing.updatedAt || 0, incoming.updatedAt || 0)
             };
+
+            if (result.biliRemoved && !result.manualRestoredFromBili && !result._deleted) {
+                result._deleted = true; result.deletedAt = Date.now(); result.deleteReason = result.deleteReason || 'B站已下架';
+            }
+            return result;
         }
 
         function toBase64Utf8(str) {
@@ -995,20 +977,15 @@
                 const locCfg = getDbConfig();
                 if ((remoteDb._config.updatedAt || 0) >= (locCfg.updatedAt || 0)) atelierDatabase._config = { ...locCfg, ...remoteDb._config };
             }
-
-            const purgedSet = new Set(getDbConfig().purgedIds || []);
-
             Object.entries(remoteDb).forEach(([id, rCourse]) => {
                 if (id.startsWith('_')) return;
-                if (purgedSet.has(id)) {
-                    delete atelierDatabase[id];
-                    return;
-                }
                 atelierDatabase[id] = atelierDatabase[id] ? mergeCourseData(atelierDatabase[id], rCourse, true) : mergeCourseData(null, rCourse, true);
             });
+            normalizeArchivedCourses();
             reconcileDuplicateProfilesAfterPull();
-            if (!currentActiveCourseId || !atelierDatabase[currentActiveCourseId] || atelierDatabase[currentActiveCourseId]._purged) {
-                currentActiveCourseId = getFirstVisibleId();
+            const cur = currentActiveCourseId ? atelierDatabase[currentActiveCourseId] : null;
+            if (!cur || cur._purged || (currentCategory === '__TRASH__' ? !cur._deleted : cur._deleted)) {
+                currentActiveCourseId = getFirstVisibleId(currentCategory === '__TRASH__');
             }
         }
 
@@ -1096,12 +1073,11 @@
             if (!courses || typeof courses !== 'object') return 0;
             const beforeJson = JSON.stringify(atelierDatabase);
             let importedCount = 0;
-            const purgedSet = new Set(getDbConfig().purgedIds || []);
 
             Object.entries(courses).forEach(([k, incoming]) => {
                 if (k.startsWith('_') || !incoming) return;
                 const id = incoming.bv || incoming.id;
-                if (!id || purgedSet.has(id)) return;
+                if (!id) return;
                 if (!atelierDatabase[id]) {
                     const dupEntry = Object.entries(atelierDatabase).find(([ek, ev]) => !ek.startsWith('_') && ev && ev.bv === id);
                     if (dupEntry) {
@@ -1114,8 +1090,10 @@
                 importedCount++;
             });
 
-            if (!currentActiveCourseId || !atelierDatabase[currentActiveCourseId] || isArchivedCourse(atelierDatabase[currentActiveCourseId])) {
-                currentActiveCourseId = getFirstVisibleId();
+            normalizeArchivedCourses();
+            const cur = currentActiveCourseId ? atelierDatabase[currentActiveCourseId] : null;
+            if (!cur || cur._purged || (currentCategory === '__TRASH__' ? !cur._deleted : cur._deleted)) {
+                currentActiveCourseId = getFirstVisibleId(currentCategory === '__TRASH__');
             }
             persistDatabase(JSON.stringify(atelierDatabase) !== beforeJson);
             renderAll();
@@ -1207,8 +1185,18 @@
             persistDatabase(); renderAll(); showToast(c.isStarred ? '已加入星标分类' : '已取消星标');
         }
 
+        function applyResponsiveCoverDefault() {
+            if (userToggledCover) return;
+            const isDesktop = window.innerWidth >= 1024;
+            const cb = document.getElementById('coverToggle');
+            if (cb) cb.checked = isDesktop;
+            toggleCoverVisibility(isDesktop);
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             initNumericDate(); initRandomQuote(); initDustCanvas(); applyTypographyPrefs(); updateStorageSizeLabel(); applyDebugModeUI();
+            applyResponsiveCoverDefault();
+            window.addEventListener('resize', applyResponsiveCoverDefault);
             bindColorSweepBox(document.getElementById('mainCoverSweepBox'));
 
             const catBar = document.getElementById('categoryFilterBar');
@@ -1237,7 +1225,7 @@
         function handleSearchInput() {
             renderCourseList();
             const c = currentActiveCourseId ? atelierDatabase[currentActiveCourseId] : null;
-            if (c) renderPartsList(c);
+            if (c && !c._purged && (currentCategory === '__TRASH__' ? c._deleted : !c._deleted)) renderPartsList(c);
         }
 
         function renderAll() { renderDynamicCategories(); renderCourseList(); renderActiveCourse(); }
@@ -1251,8 +1239,8 @@
 
         function renderDynamicCategories() {
             const bar = document.getElementById('categoryFilterBar');
-            const activeList = getAllCourses(false);
-            const archivedList = getAllCourses(true);
+            const activeList = getAllCourses('active');
+            const archivedList = getAllCourses('archived');
             const counts = {};
             let starredCount = 0, notedCount = 0, finishedCount = 0;
 
@@ -1264,14 +1252,13 @@
                 if (isCourseFinished(c)) finishedCount++;
             });
 
-            const specialKeys = ['ALL', '__STARRED__', '__NOTED__', '__FINISHED__', '__ARCHIVED__'];
+            const specialKeys = ['ALL', '__STARRED__', '__NOTED__', '__FINISHED__', '__TRASH__'];
             if (!specialKeys.includes(currentCategory) && !counts[currentCategory]) currentCategory = 'ALL';
 
             bar.innerHTML = '';
-            const createBtn = (key, label, extraCls = '') => {
+            const createBtn = (key, label) => {
                 const btn = document.createElement('button');
-                const isActive = currentCategory === key;
-                btn.className = isActive ? `tag-btn text-ink font-semibold border-b border-ink pb-0.5 smooth-all shrink-0 ${extraCls}` : `tag-btn text-stone-600 hover:text-ink pb-0.5 smooth-all shrink-0 ${extraCls}`;
+                btn.className = currentCategory === key ? 'tag-btn text-ink font-semibold border-b border-ink pb-0.5 smooth-all shrink-0' : 'tag-btn text-stone-600 hover:text-ink pb-0.5 smooth-all shrink-0';
                 btn.title = '再次点击可折叠/展开名录'; btn.innerText = label;
                 btn.onclick = () => handleCategoryClick(key); bar.appendChild(btn);
             };
@@ -1281,23 +1268,20 @@
             createBtn('__NOTED__', `边注 (${notedCount})`);
             Object.keys(counts).forEach(tag => createBtn(tag, `${tag} (${counts[tag]})`));
             createBtn('__FINISHED__', `结卷 (${finishedCount})`);
-            createBtn('__ARCHIVED__', `归档 (${archivedList.length})`, 'text-stone-400');
+            createBtn('__TRASH__', `归档 (${archivedList.length})`);
         }
 
         function renderCourseList() {
             const container = document.getElementById('courseListContainer'), prevScroll = container.scrollTop;
             container.innerHTML = '';
             const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-            const inArchiveTab = currentCategory === '__ARCHIVED__';
-            document.getElementById('sidebarSectionTitle').innerText = inArchiveTab ? 'ARCHIVED · 归档库' : 'CATALOGUE';
-
-            const list = inArchiveTab ? getAllCourses(true) : getAllCourses(false);
+            const isArchiveView = currentCategory === '__TRASH__';
+            const list = getAllCourses(isArchiveView ? 'archived' : 'active');
 
             let filtered = list.filter(course => {
                 const tag = extractBracketTag(course.title, course.tag);
                 let matchCat = false;
-                if (inArchiveTab) matchCat = true;
-                else if (currentCategory === 'ALL') matchCat = true;
+                if (isArchiveView || currentCategory === 'ALL') matchCat = true;
                 else if (currentCategory === '__STARRED__') matchCat = Boolean(course.isStarred);
                 else if (currentCategory === '__NOTED__') matchCat = courseHasNotes(course);
                 else if (currentCategory === '__FINISHED__') matchCat = isCourseFinished(course);
@@ -1305,7 +1289,7 @@
 
                 const partsText = (course.parts || []).map(p => p.title).join(' ');
                 const authorText = inferCourseAuthor(course);
-                const matchSearch = !query || `${course.title} ${authorText} ${course.bv} ${course.description || ''} ${partsText}`.toLowerCase().includes(query);
+                const matchSearch = !query || `${course.title} ${authorText} ${course.bv} ${course.description || ''} ${course.deleteReason || ''} ${partsText}`.toLowerCase().includes(query);
                 return matchCat && matchSearch;
             });
 
@@ -1313,7 +1297,7 @@
             else if (sortMode === 'title') filtered = [...filtered].sort((a, b) => String(a.title).localeCompare(String(b.title), 'zh-CN'));
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="p-4 border border-dashed border-hairline text-xs font-serif text-stone-500 text-center">${inArchiveTab ? '归档库中暂无课程' : '此分类下暂无课程'}</div>`;
+                container.innerHTML = `<div class="p-4 border border-dashed border-hairline text-xs font-serif text-stone-500 text-center">${isArchiveView ? '归档内暂无已删课程' : '此分类下暂无课程'}</div>`;
                 return;
             }
 
@@ -1321,12 +1305,11 @@
             filtered.forEach(course => {
                 const isActive = course.id === currentActiveCourseId, finished = isCourseFinished(course), finishedList = getCourseFinishedList(course);
                 const tag = extractBracketTag(course.title, course.tag);
-                const badgeCls = inArchiveTab ? 'text-madder' : (course.badgeType === 'madder' ? 'text-madder' : course.badgeType === 'antique' ? 'text-antique' : 'text-stone-500');
+                const badgeCls = course._deleted ? 'text-madder' : (course.badgeType === 'madder' ? 'text-madder' : course.badgeType === 'antique' ? 'text-antique' : 'text-stone-500');
+                const rightBadgeText = course._deleted ? (course.deleteReason || '已归档') : (course.badgeText || tag);
 
                 let statusHtml = '';
-                if (inArchiveTab) {
-                    statusHtml = `<span class="font-serif text-madder">${course.biliRemoved ? 'B站已下架' : (course.deleteReason || '已归档')}</span>`;
-                } else if (finishedList.length > 0) {
+                if (finishedList.length > 0) {
                     statusHtml = finishedList.map((f, idx) => {
                         const displayU = resolveDisplayName(f.user), isMe = f.user === myId || displayU.toLowerCase() === myName;
                         return `<span class="font-serif ${isMe || idx === 0 ? 'text-antique font-semibold' : 'text-stone-600'}">${idx === 0 ? `✦ ${escapeHtml(displayU)}结卷` : `${escapeHtml(displayU)}结卷`}</span>`;
@@ -1346,7 +1329,7 @@
                     </div>
                     <div class="flex justify-between items-baseline gap-2">
                         <span class="course-title-text text-sm font-serif truncate ${finished ? 'font-semibold text-antique' : 'text-ink'}">${course.isStarred ? '★ ' : ''}${escapeHtml(course.title)}</span>
-                        <span class="text-xs font-mono shrink-0 ${badgeCls}">${inArchiveTab ? '归档' : escapeHtml(course.badgeText || tag)}</span>
+                        <span class="text-xs font-mono shrink-0 max-w-[45%] truncate ${badgeCls}">${escapeHtml(rightBadgeText)}</span>
                     </div>
                     <div class="flex items-center justify-between text-xs font-mono text-stone-500 pt-1 border-t border-hairline/60 gap-2">
                         <span class="shrink-0">${escapeHtml(course.duration)} · ${(course.parts || []).length}P</span>
@@ -1371,7 +1354,7 @@
 
         function renderRelatedCourses(c) {
             const bar = document.getElementById('relatedCoursesBar');
-            if (currentCategory === '__ARCHIVED__') { bar.classList.add('hidden'); return; }
+            if (c._deleted) { bar.classList.add('hidden'); return; }
             const { authorLabel, list } = getRelatedCoursesFor(c);
             if (!list.length) { bar.classList.add('hidden'); return; }
             bar.classList.remove('hidden');
@@ -1389,21 +1372,21 @@
 
         function renderActiveCourse() {
             const emptyPanel = document.getElementById('emptyStatePanel'), activePanel = document.getElementById('activeCourseContent');
-            const inArchiveTab = currentCategory === '__ARCHIVED__';
             const c = currentActiveCourseId ? atelierDatabase[currentActiveCourseId] : null;
             const baseImg = document.getElementById('courseCoverImgBase'), bandImg = document.getElementById('courseCoverImgBand');
             const headerCard = document.getElementById('mainCourseHeaderCard');
+            const isArchiveView = currentCategory === '__TRASH__';
 
-            const isInvalidCourse = !c || (inArchiveTab ? !isArchivedCourse(c) : isArchivedCourse(c));
-
-            if (isInvalidCourse) {
+            if (!c || c._purged || (isArchiveView ? !c._deleted : c._deleted)) {
                 headerCard.classList.remove('active-gilded');
                 emptyPanel.classList.remove('hidden'); activePanel.classList.add('hidden');
-                document.getElementById('emptyStateHeading').innerText = inArchiveTab ? '归档库为空' : '尚无入卷课程';
-                document.getElementById('emptyStateDesc').innerText = inArchiveTab ? '被移出或B站下架的课程会留在此处归档。' : '若已在 B 站用油猴抓好视频，请点击同步油猴或导入存档。';
-                document.getElementById('emptyStateActions').classList.toggle('hidden', inArchiveTab);
+                document.getElementById('emptyStateTitle').innerText = isArchiveView ? '归档库暂无内容' : '尚无入卷课程';
+                document.getElementById('emptyStateSub').innerText = isArchiveView
+                    ? '被 B 站下架或手动移除的课程会保存在这里，保留全部历史笔记且可彻底删除。'
+                    : '若已在 B 站用油猴抓好视频，请在右上角「席位设置」里点击「同步油猴」或导入存档。';
+                document.getElementById('emptyStateActions').classList.toggle('hidden', isArchiveView);
                 setSweepBoxImage(baseImg, bandImg, '', 'atelier-default');
-                document.getElementById('critiqueStream').innerHTML = `<p class="text-xs font-serif text-stone-400 italic py-4">${inArchiveTab ? '暂无归档课程。' : '请先同步或录入课程。'}</p>`;
+                document.getElementById('critiqueStream').innerHTML = `<p class="text-xs font-serif text-stone-400 italic py-4">${isArchiveView ? '暂无归档课程。' : '请先同步或录入课程。'}</p>`;
                 return;
             }
 
@@ -1414,26 +1397,29 @@
             titleEl.innerText = c.title;
             titleEl.classList.toggle('text-antique', finished); titleEl.classList.toggle('text-ink', !finished);
 
-            const statusSuffix = c.biliRemoved ? ' (B站已下架)' : (c._deleted ? ` (${c.deleteReason || '已归档'})` : '');
-            document.getElementById('activeBvCode').innerText = (c.bv || '未绑BV') + statusSuffix;
+            document.getElementById('activeBvCode').innerText = (c.bv || '未绑BV') + (c.biliRemoved ? ' (B站已下架)' : '');
             document.getElementById('activeDurationLabel').innerText = `总课时: ${c.duration}`;
 
-            // 如果处于「归档」模式，把操作按钮换成「移出归档（恢复）」和「彻底抹除」
-            const actionsBox = document.getElementById('courseActionButtonsContainer');
-            if (inArchiveTab) {
-                actionsBox.innerHTML = `
-                    <button onclick="event.stopPropagation(); restoreCurrentCourse();" class="text-xs font-serif px-2.5 py-1 bg-antique text-white hover:bg-ink transition whitespace-nowrap shrink-0">移出归档</button>
-                    <button onclick="event.stopPropagation(); permanentPurgeCurrentCourse();" class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-madder text-madder transition whitespace-nowrap shrink-0">彻底抹除</button>
-                `;
+            const reasonEl = document.getElementById('archiveReasonBadge');
+            if (c._deleted) {
+                reasonEl.innerText = `归档原因：${c.deleteReason || '已移除'}`;
+                reasonEl.classList.remove('hidden');
             } else {
-                const iFinished = isCourseFinishedByMe(c);
-                actionsBox.innerHTML = `
-                    <button onclick="event.stopPropagation(); toggleMyCourseFinished();" id="quickFinishBtn" class="text-xs font-serif px-2.5 py-1 ${iFinished ? 'bg-antique/10 border border-antique text-antique font-semibold' : 'bg-vellum border border-hairline hover:border-antique'} transition whitespace-nowrap shrink-0">结卷</button>
-                    <button onclick="event.stopPropagation(); toggleCourseStar();" id="quickStarBtn" class="text-xs font-serif px-2.5 py-1 ${c.isStarred ? 'bg-antique/10 border border-antique text-antique font-semibold' : 'bg-vellum border border-hairline hover:border-antique'} transition whitespace-nowrap shrink-0">${c.isStarred ? '★ 星标' : '星标'}</button>
-                    <button onclick="event.stopPropagation(); openCourseEditor(false);" class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-ink transition whitespace-nowrap shrink-0">编辑</button>
-                    <button onclick="event.stopPropagation(); requestDeleteCurrentCourse();" class="text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-madder text-madder transition whitespace-nowrap shrink-0">移除</button>
-                `;
+                reasonEl.classList.add('hidden');
             }
+
+            document.getElementById('quickRestoreBtn').classList.toggle('hidden', !c._deleted);
+            document.getElementById('quickDeleteBtn').innerText = c._deleted ? '彻底删除' : '移除';
+
+            document.getElementById('quickFinishBtn').className = isCourseFinishedByMe(c)
+                ? 'text-xs font-serif px-2.5 py-1 bg-antique/10 border border-antique text-antique font-semibold transition whitespace-nowrap shrink-0'
+                : 'text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-antique transition whitespace-nowrap shrink-0';
+
+            const starBtn = document.getElementById('quickStarBtn');
+            starBtn.innerText = c.isStarred ? '★ 星标' : '星标';
+            starBtn.className = c.isStarred
+                ? 'text-xs font-serif px-2.5 py-1 bg-antique/10 border border-antique text-antique font-semibold transition whitespace-nowrap shrink-0'
+                : 'text-xs font-serif px-2.5 py-1 bg-vellum border border-hairline hover:border-antique transition whitespace-nowrap shrink-0';
 
             setSweepBoxImage(baseImg, bandImg, c.coverUrl, c.id);
             document.getElementById('mainCoverSweepBox').classList.remove('is-colored', 'is-hovering');
@@ -1493,7 +1479,7 @@
                         <span class="part-title-text font-serif text-base ${hasCritique ? 'font-semibold text-antique' : 'text-ink'}">${escapeHtml(p.title)}</span>
                         <div class="flex items-center gap-2.5 shrink-0">
                             <span class="font-mono text-xs text-stone-500">${escapeHtml(p.duration)}</span>
-                            <button onclick="openPartEditor(event, ${p.num})" class="text-stone-400 hover:text-ink text-xs" title="手动修改此分P或进度"><i class="fa-regular fa-pen-to-square"></i></button>
+                            <button onclick="openPartEditor(event, ${p.num})" class="text-stone-400 hover:text-ink text-xs" title="手动修改、转移或删除此分P记录"><i class="fa-regular fa-pen-to-square"></i></button>
                         </div>
                     </div>
                     <div class="flex items-center flex-wrap gap-3 pt-2 border-t border-hairline text-xs font-mono">${recordsHtml}</div>
@@ -1503,13 +1489,11 @@
 
             if (filterByAt && visibleParts.length === 0) box.innerHTML = `<div class="p-4 border border-dashed border-hairline text-xs font-serif text-stone-400 text-center">本课无匹配 ${escapeHtml(filterByAt)} 的分P</div>`;
 
-            if (currentCategory !== '__ARCHIVED__') {
-                const addBtn = document.createElement('button');
-                addBtn.className = 'w-full py-2 border border-dashed border-hairline hover:border-antique text-xs font-serif text-stone-500 hover:text-antique transition';
-                addBtn.innerText = '+ 手动新增分P';
-                addBtn.onclick = () => openPartEditor(null, null);
-                box.appendChild(addBtn);
-            }
+            const addBtn = document.createElement('button');
+            addBtn.className = 'w-full py-2 border border-dashed border-hairline hover:border-antique text-xs font-serif text-stone-500 hover:text-antique transition';
+            addBtn.innerText = '+ 手动新增分P';
+            addBtn.onclick = () => openPartEditor(null, null);
+            box.appendChild(addBtn);
             box.scrollTop = prevScroll;
         }
 
@@ -1624,8 +1608,7 @@
                 const newText = document.getElementById('editNoteText').value.trim();
                 if (!newText) return showToast('内容不能为空');
                 note.id = getNoteId(note); note.text = newText;
-                const newAuthor = document.getElementById('editNoteAuthor').value.trim();
-                const newDate = document.getElementById('editNoteDate').value.trim();
+                const newAuthor = document.getElementById('editNoteAuthor').value.trim(), newDate = document.getElementById('editNoteDate').value.trim();
                 if (newAuthor) note.author = findOrCreateSeatByName(newAuthor);
                 if (newDate) note.date = newDate;
                 if (scopeType === 'part') note.ts = document.getElementById('editNoteTs').value.trim() || '笔记';
@@ -1647,7 +1630,7 @@
 
         function postCritique() {
             const cData = atelierDatabase[currentActiveCourseId];
-            if (!cData) return showToast('请先添加或同步课程');
+            if (!cData || cData._purged) return showToast('请先添加或同步课程');
             const input = document.getElementById('commentInput'), tsInput = document.getElementById('commentTimestampInput'), text = input.value.trim();
             if (!text) return;
 
@@ -1656,8 +1639,7 @@
             let seatId = getActiveSeatId();
 
             if (debugMode) {
-                const customAuthor = document.getElementById('debugAuthorInput').value.trim();
-                const customDate = document.getElementById('debugDateInput').value.trim();
+                const customAuthor = document.getElementById('debugAuthorInput').value.trim(), customDate = document.getElementById('debugDateInput').value.trim();
                 if (customAuthor) seatId = findOrCreateSeatByName(customAuthor);
                 if (customDate) dateStr = customDate;
             }
@@ -1724,7 +1706,6 @@
             const isNew = pNum === null;
             const part = isNew ? { num: (c.parts.length ? Math.max(...c.parts.map(x => x.num)) + 1 : 1), title: '', duration: '00:00:00', isManual: true, records: {} } : c.parts.find(p => p.num === pNum);
             if (!part) return;
-            const curSeatId = getActiveSeatId(), curDisplay = getActiveDisplayName();
 
             const knownNames = Array.from(new Set(Object.values(getProfiles()).map(p => p.name).filter(Boolean)));
             const activeEntries = Object.entries(part.records || {}).filter(([, r]) => r && !r._deleted);
@@ -1746,7 +1727,7 @@
 
             const initialRowsHtml = activeEntries.length
                 ? activeEntries.map(([k, r]) => renderRecRowHtml(k, resolveDisplayName(k), r.timeStr || '', r.percent ?? '', r.completedAt || '')).join('')
-                : renderRecRowHtml('', curDisplay, '', '');
+                : renderRecRowHtml('', getActiveDisplayName(), '', '');
 
             document.getElementById('editorModalTitle').innerText = isNew ? '新增分P条目' : `修改 P${part.num} 与观看进度`;
             document.getElementById('editorModalBody').innerHTML = `
@@ -1757,7 +1738,7 @@
                 <div class="space-y-1"><label class="text-stone-700 block">分P标题：</label><input type="text" id="editPartTitle" value="${escapeHtml(part.title)}" class="w-full bg-[#FAF9F5] border border-hairline px-2 py-1.5"></div>
                 <div class="pt-2 border-t border-hairline space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-mono uppercase text-antique">观看进度归属（可一键转给对方）</span>
+                        <span class="text-[10px] font-mono uppercase text-antique">观看进度归属（可改归属或点×删除）</span>
                         <button type="button" id="addRecRowBtn" class="text-[11px] text-antique hover:text-ink underline">+ 添一条记录</button>
                     </div>
                     <div id="editPartRecList" class="space-y-2 max-h-48 overflow-y-auto pr-0.5">${initialRowsHtml}</div>
@@ -1787,18 +1768,12 @@
                 });
 
                 document.querySelectorAll('#editPartRecList .rec-edit-row').forEach(row => {
-                    const uName = row.querySelector('.rec-user').value.trim();
-                    const rTime = row.querySelector('.rec-time').value.trim();
-                    const rPctRaw = row.querySelector('.rec-pct').value.trim();
+                    const uName = row.querySelector('.rec-user').value.trim(), rTime = row.querySelector('.rec-time').value.trim(), rPctRaw = row.querySelector('.rec-pct').value.trim();
                     if (!uName || (!rTime && (rPctRaw === '' || Number(rPctRaw) <= 0))) return;
 
                     const targetUid = resolveKeyToSeatId(uName) || findOrCreateSeatByName(uName);
-                    const pct = Math.min(100, Math.max(0, Number(rPctRaw) || 0));
-                    const prevDoneAt = Number(row.dataset.completedAt) || oldRecMap[targetUid]?.completedAt;
-                    nextRecords[targetUid] = {
-                        timeStr: rTime || part.duration, percent: pct,
-                        completedAt: pct >= 100 ? (prevDoneAt || now) : undefined, updatedAt: now, manualAt: now
-                    };
+                    const pct = Math.min(100, Math.max(0, Number(rPctRaw) || 0)), prevDoneAt = Number(row.dataset.completedAt) || oldRecMap[targetUid]?.completedAt;
+                    nextRecords[targetUid] = { timeStr: rTime || part.duration, percent: pct, completedAt: pct >= 100 ? (prevDoneAt || now) : undefined, updatedAt: now, manualAt: now };
                 });
 
                 part.records = nextRecords;
@@ -1875,9 +1850,9 @@
 
                 const finalKey = newBv || c.id;
                 if (isNew) {
-                    c.id = finalKey; delete c._deleted;
+                    c.id = finalKey; delete c._deleted; delete c._purged;
                     atelierDatabase[finalKey] = c; currentActiveCourseId = finalKey; currentInspectPartId = 1;
-                } else if (newBv && oldKey !== finalKey && !atelierDatabase[finalKey]) {
+                } else if (newBv && oldKey !== finalKey && (!atelierDatabase[finalKey] || atelierDatabase[finalKey]._purged)) {
                     c.id = finalKey; atelierDatabase[finalKey] = c; delete atelierDatabase[oldKey]; currentActiveCourseId = finalKey;
                 }
                 closeModal('editorModal'); persistDatabase(); renderAll(); showToast(isNew ? '新课程已添加' : '课程已更新');
@@ -1886,68 +1861,63 @@
             document.getElementById('editorModal').classList.remove('hidden');
         }
 
-        // 移除课程（移入归档）
-        function requestDeleteCurrentCourse() {
+        function handleDeleteOrPurgeBtn() {
             if (!currentActiveCourseId) return;
             const c = atelierDatabase[currentActiveCourseId];
-            openConfirmModal(
-                '确认移除课程？',
-                `移除「${c.title}」后，该课程及所有历史笔记将移入顶栏「归档」分类中，随时可在归档里查看或恢复。`,
-                (reason) => {
-                    c._deleted = true; c.deletedAt = Date.now(); c.updatedAt = Date.now(); c.deleteReason = reason || '手动移除';
-                    currentActiveCourseId = getFirstVisibleId();
-                    persistDatabase(); renderAll(); showToast('已移入顶栏「归档」分类');
-                },
-                true, true
-            );
+            if (!c) return;
+
+            if (c._deleted) {
+                openConfirmModal(
+                    '确认彻底删除？',
+                    `彻底删除「${c.title}」后，该课程与内部所有记录、备注将被永久抹除，不会再从同步中恢复！`,
+                    () => {
+                        atelierDatabase[currentActiveCourseId] = { id: currentActiveCourseId, _purged: true, purgedAt: Date.now(), updatedAt: Date.now() };
+                        currentActiveCourseId = getFirstVisibleId(true);
+                        persistDatabase(); renderAll(); showToast('已永久彻底删除');
+                    },
+                    true, false
+                );
+            } else {
+                openConfirmModal(
+                    '确认移入归档？',
+                    `「${c.title}」将移至顶部分类最后的「归档」栏内，历史笔记与吐槽完整保留，需要时可在归档里查看或彻底删除。`,
+                    (reason) => {
+                        c._deleted = true; c.deletedAt = Date.now(); c.updatedAt = Date.now(); c.deleteReason = reason || '手动移除';
+                        currentActiveCourseId = getFirstVisibleId(false);
+                        persistDatabase(); renderAll(); showToast('已移入顶部分类「归档」');
+                    },
+                    true, true
+                );
+            }
         }
 
-        // 归档模式下：移出归档（恢复）
-        function restoreCurrentCourse() {
+        function restoreCurrentArchivedCourse() {
             if (!currentActiveCourseId) return;
             const c = atelierDatabase[currentActiveCourseId];
-            c._deleted = false;
-            c.biliRemoved = false;
-            delete c.deleteReason;
+            if (!c) return;
+            delete c._deleted; delete c.deleteReason;
+            if (c.biliRemoved) c.manualRestoredFromBili = true;
             c.updatedAt = Date.now();
-            persistDatabase();
             currentCategory = 'ALL';
-            renderAll();
-            showToast(`已将「${c.title}」移出归档并恢复`);
-        }
-
-        // 归档模式下：彻底抹除（真删除，永不复活）
-        function permanentPurgeCurrentCourse() {
-            if (!currentActiveCourseId) return;
-            const c = atelierDatabase[currentActiveCourseId];
-            openConfirmModal(
-                '确认彻底抹除？',
-                `此操作将物理销毁「${c.title}」的所有数据与历史笔记，彻底抹杀，即使通过 Git 或油猴也永不复活！`,
-                () => {
-                    const cid = c.bv || c.id;
-                    const cfg = getDbConfig();
-                    if (!cfg.purgedIds) cfg.purgedIds = [];
-                    if (!cfg.purgedIds.includes(cid)) cfg.purgedIds.push(cid);
-                    cfg.updatedAt = Date.now();
-
-                    delete atelierDatabase[cid];
-                    currentActiveCourseId = getFirstVisibleId();
-                    persistDatabase();
-                    renderAll();
-                    showToast(`已彻底抹除「${c.title}」`);
-                },
-                true, false
-            );
+            persistDatabase(); renderAll();
+            showToast(`已将「${c.title}」恢复回全部列表`);
         }
 
         function handleCategoryClick(tag) {
             if (currentCategory === tag) {
                 if (window.innerWidth >= 1024) { isSidebarFolded = !isSidebarFolded; document.getElementById('sidebarWrapper').classList.toggle('sidebar-collapsed', isSidebarFolded); }
             } else {
+                const prevWasTrash = currentCategory === '__TRASH__';
+                const nextIsTrash = tag === '__TRASH__';
                 currentCategory = tag;
                 if (isSidebarFolded) { isSidebarFolded = false; document.getElementById('sidebarWrapper').classList.remove('sidebar-collapsed'); }
-                currentActiveCourseId = getFirstVisibleId();
-                renderDynamicCategories(); renderCourseList(); renderActiveCourse();
+                if (prevWasTrash !== nextIsTrash) {
+                    currentActiveCourseId = getFirstVisibleId(nextIsTrash);
+                    isSummaryMode = false;
+                    const nc = currentActiveCourseId ? atelierDatabase[currentActiveCourseId] : null;
+                    currentInspectPartId = (nc?.parts?.[0]?.num) || 1;
+                }
+                renderAll();
             }
         }
 
@@ -2033,10 +2003,8 @@
         }
         function initRandomQuote() {
             const q = masterQuotes[Math.floor(Math.random() * masterQuotes.length)];
-            const quoteEl = document.getElementById('randomQuoteText');
-            const meanEl = document.getElementById('quoteChineseMeaning');
-            if (quoteEl) quoteEl.innerText = q.en;
-            if (meanEl) meanEl.innerText = q.cn;
+            document.getElementById('randomQuoteText').innerText = q.en;
+            document.getElementById('quoteChineseMeaning').innerText = q.cn;
         }
 
         let particles = [], animationFrameId = null;
